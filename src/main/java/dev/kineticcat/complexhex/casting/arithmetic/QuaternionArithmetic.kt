@@ -20,16 +20,18 @@ import kotlin.math.sqrt
 
 object QuaternionArithmetic : Arithmetic {
 
-    private val Q_PREDICATE = IotaPredicate.ofType(ComplexHexIotaTypes.QUATERNION)
-    private val D_PREDICATE = IotaPredicate.ofType(HexIotaTypes.DOUBLE.get())
-    private val V_PREDICATE = IotaPredicate.ofType(HexIotaTypes.VEC3.get())
-    val ACCEPTS_Q: IotaMultiPredicate = IotaMultiPredicate.all(Q_PREDICATE)
-    private val ACCEPTS_QD: IotaMultiPredicate = IotaMultiPredicate.either(
-        IotaMultiPredicate.pair(IotaPredicate.ofType(ComplexHexIotaTypes.QUATERNION), IotaPredicate.ofType(HexIotaTypes.DOUBLE.get())),
-        IotaMultiPredicate.pair(IotaPredicate.ofType(HexIotaTypes.DOUBLE.get()), IotaPredicate.ofType(ComplexHexIotaTypes.QUATERNION))
-    )
-    private val ACCEPTS_QQorQD: IotaMultiPredicate = IotaMultiPredicate.either(ACCEPTS_Q, ACCEPTS_QD)
-    private val ACCEPTS_DV: IotaMultiPredicate = IotaMultiPredicate.pair(D_PREDICATE, V_PREDICATE)
+    private val Q_PREDICATE by lazy { IotaPredicate.ofType(ComplexHexIotaTypes.QUATERNION) }
+    private val D_PREDICATE by lazy { IotaPredicate.ofType(HexIotaTypes.DOUBLE.get()) }
+    private val V_PREDICATE by lazy { IotaPredicate.ofType(HexIotaTypes.VEC3.get()) }
+    val ACCEPTS_Q: IotaMultiPredicate by lazy { IotaMultiPredicate.all(Q_PREDICATE) }
+    private val ACCEPTS_QD: IotaMultiPredicate by lazy {
+        IotaMultiPredicate.either(
+            IotaMultiPredicate.pair(IotaPredicate.ofType(ComplexHexIotaTypes.QUATERNION), IotaPredicate.ofType(HexIotaTypes.DOUBLE.get())),
+            IotaMultiPredicate.pair(IotaPredicate.ofType(HexIotaTypes.DOUBLE.get()), IotaPredicate.ofType(ComplexHexIotaTypes.QUATERNION))
+        )
+    }
+    private val ACCEPTS_QQorQD: IotaMultiPredicate by lazy { IotaMultiPredicate.either(ACCEPTS_Q, ACCEPTS_QD) }
+    private val ACCEPTS_DV: IotaMultiPredicate by lazy { IotaMultiPredicate.pair(D_PREDICATE, V_PREDICATE) }
     override fun arithName() = "quaternion_maths"
     private val OPS = listOf(
             ADD,

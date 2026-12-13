@@ -21,14 +21,14 @@ import dev.kineticcat.complexhex.casting.arithmetic.ComplexHexArithmetic.*
 import kotlin.math.*
 
 object ExprArithmetic : Arithmetic {
-    val E = IotaPredicate.ofType(ComplexHexIotaTypes.EXPR)
-    val D = IotaPredicate.ofType(HexIotaTypes.DOUBLE.get())
-    val ACCEPTS_E = IotaMultiPredicate.all(E)
-    val ACCEPTS_E_D = IotaMultiPredicate.either(IotaMultiPredicate.all(E), IotaMultiPredicate.all(D))
-    val ACCEPTS_EE = IotaMultiPredicate.pair(E, E)
-    val ACCEPTS_ED = IotaMultiPredicate.pair(E, D)
-    val ACCEPTS_EE_ED = IotaMultiPredicate.either(ACCEPTS_EE, ACCEPTS_ED)
-    val ACCEPTS_EEE = IotaMultiPredicate.triple(E, E, E)
+    val E by lazy { IotaPredicate.ofType(ComplexHexIotaTypes.EXPR) }
+    val D by lazy { IotaPredicate.ofType(HexIotaTypes.DOUBLE.get()) }
+    val ACCEPTS_E by lazy { IotaMultiPredicate.all(E) }
+    val ACCEPTS_E_D by lazy { IotaMultiPredicate.either(IotaMultiPredicate.all(E), IotaMultiPredicate.all(D)) }
+    val ACCEPTS_EE by lazy { IotaMultiPredicate.pair(E, E) }
+    val ACCEPTS_ED by lazy { IotaMultiPredicate.pair(E, D) }
+    val ACCEPTS_EE_ED by lazy { IotaMultiPredicate.either(ACCEPTS_EE, ACCEPTS_ED) }
+    val ACCEPTS_EEE by lazy { IotaMultiPredicate.triple(E, E, E) }
     override fun arithName() = "expr"
     val OPS = listOf(
         ADD,

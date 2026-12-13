@@ -20,15 +20,10 @@ import dev.kineticcat.complexhex.stuff.ComplexNumber
 // paraphrased from hexmod source lmao
 
 object ComplexArithmetic : Arithmetic {
-    private val C = IotaPredicate.ofType(ComplexHexIotaTypes.COMPLEXNUMBER)
-    private val D = IotaPredicate.ofType(HexIotaTypes.DOUBLE.get())
-    private val ACCEPTS_C: IotaMultiPredicate = IotaMultiPredicate.all(C)
-//    private val ACCEPTS_CC: IotaMultiPredicate = IotaMultiPredicate.pair(C, C)
-//    private val ACCEPTS_CD: IotaMultiPredicate = IotaMultiPredicate.either(
-//        IotaMultiPredicate.pair(C, D),
-//        IotaMultiPredicate.pair(D, C)
-//    )
-    private val ACCEPTS_CCorCD: IotaMultiPredicate = IotaMultiPredicate.any(C, D)
+    private val C by lazy { IotaPredicate.ofType(ComplexHexIotaTypes.COMPLEXNUMBER) }
+    private val D by lazy { IotaPredicate.ofType(HexIotaTypes.DOUBLE.get()) }
+    private val ACCEPTS_C: IotaMultiPredicate by lazy { IotaMultiPredicate.all(C) }
+    private val ACCEPTS_CCorCD: IotaMultiPredicate by lazy { IotaMultiPredicate.any(C, D) }
     override fun arithName() = "complex_maths"
     private val OPS = listOf(
         ADD,

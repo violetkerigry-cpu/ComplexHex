@@ -14,8 +14,8 @@ import dev.kineticcat.complexhex.api.casting.iota.ComplexHexIotaTypes
 import dev.kineticcat.complexhex.api.casting.iota.LongIota
 
 object LongArithmetic : Arithmetic {
-    private val L = IotaPredicate.ofType(ComplexHexIotaTypes.LONG)
-    private val ACCEPTS_L = IotaMultiPredicate.all(L);
+    private val L by lazy { IotaPredicate.ofType(ComplexHexIotaTypes.LONG) }
+    private val ACCEPTS_L by lazy { IotaMultiPredicate.all(L) }
     override fun arithName() = "long"
 
     private val OPS = listOf(
