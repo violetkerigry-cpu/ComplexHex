@@ -29,7 +29,7 @@ class SpecialHandlerLongLiteral(val l: Long) : SpecialHandler {
 
     class Factory : SpecialHandler.Factory<SpecialHandlerLongLiteral> {
         override fun tryMatch(pattern: HexPattern, env: CastingEnvironment?): SpecialHandlerLongLiteral? {
-            val sig = pattern.anglesSignature()
+            val sig = pattern.signature.toAnglesString()
             if (sig.startsWith("awdedwaaw") || sig.startsWith("dwaqawddw")) {
                 val negate = sig.startsWith("dwaqawddw");
                 var acc = 0L;

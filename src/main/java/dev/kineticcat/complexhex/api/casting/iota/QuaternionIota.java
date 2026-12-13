@@ -1,6 +1,8 @@
 package dev.kineticcat.complexhex.api.casting.iota;
 
+import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
 import at.petrak.hexcasting.api.casting.iota.DoubleIota;
+import org.jetbrains.annotations.Nullable;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.IotaType;
 import com.mojang.serialization.Codec;
@@ -24,7 +26,7 @@ public class QuaternionIota extends Iota {
     public Quaternion getQuaternion() { return payload.fixNaN(); }
 
     @Override
-    public boolean isTruthy() {
+    public boolean isTruthy(@Nullable CastingEnvironment env) {
         Quaternion Q = this.getQuaternion();
         return !(Q.w == 0 && Q.x == 0 && Q.y == 0 && Q.z == 0);
     }

@@ -1,6 +1,8 @@
 package dev.kineticcat.complexhex.api.casting.iota;
 
+import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
 import at.petrak.hexcasting.api.casting.iota.DoubleIota;
+import org.jetbrains.annotations.Nullable;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.IotaType;
 import com.mojang.serialization.Codec;
@@ -27,7 +29,7 @@ public class ComplexNumberIota extends Iota {
     }
 
     @Override
-    public boolean isTruthy() {
+    public boolean isTruthy(@Nullable CastingEnvironment env) {
         return !(this.getComplex().real == 0 && this.getComplex().imag == 0);
     }
 

@@ -92,7 +92,7 @@ public class ComplexHexBlocks {
 
     public static final HexboxBlock HEXBOX = blockItem(
             "hexbox",
-            new HexboxBlock(HexBlocks.SLATE_BLOCK.properties().pushReaction(PushReaction.BLOCK)),
+            new HexboxBlock(HexBlocks.SLATE_BLOCK.get().properties().pushReaction(PushReaction.BLOCK)),
             new Item.Properties()
     );
 

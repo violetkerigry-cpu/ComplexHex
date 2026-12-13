@@ -21,7 +21,7 @@ import dev.kineticcat.complexhex.stuff.ComplexNumber
 
 object ComplexArithmetic : Arithmetic {
     private val C = IotaPredicate.ofType(ComplexHexIotaTypes.COMPLEXNUMBER)
-    private val D = IotaPredicate.ofType(HexIotaTypes.DOUBLE)
+    private val D = IotaPredicate.ofType(HexIotaTypes.DOUBLE.get())
     private val ACCEPTS_C: IotaMultiPredicate = IotaMultiPredicate.all(C)
 //    private val ACCEPTS_CC: IotaMultiPredicate = IotaMultiPredicate.pair(C, C)
 //    private val ACCEPTS_CD: IotaMultiPredicate = IotaMultiPredicate.either(
@@ -59,14 +59,14 @@ object ComplexArithmetic : Arithmetic {
         return ComplexNumberIota(
             op(
                 Operator.downcast(cn, ComplexHexIotaTypes.COMPLEXNUMBER).complex,
-                Operator.downcast(double, HexIotaTypes.DOUBLE).double
+                Operator.downcast(double, HexIotaTypes.DOUBLE.get()).double
             )
         )
     }
     private fun DC(double: Iota, cn: Iota, op: (Double, ComplexNumber) -> (ComplexNumber)): ComplexNumberIota {
         return ComplexNumberIota(
             op(
-                Operator.downcast(double, HexIotaTypes.DOUBLE).double,
+                Operator.downcast(double, HexIotaTypes.DOUBLE.get()).double,
                 Operator.downcast(cn, ComplexHexIotaTypes.COMPLEXNUMBER).complex
             )
         )
@@ -105,6 +105,6 @@ object ComplexArithmetic : Arithmetic {
         }
     }
 
-    fun DCbinaryC(op:(Double, ComplexNumber) -> (ComplexNumber)) = OperatorBinary(IotaMultiPredicate.pair(IotaPredicate.ofType(HexIotaTypes.DOUBLE), IotaPredicate.ofType(ComplexHexIotaTypes.COMPLEXNUMBER)))
-        { i:Iota, j:Iota -> ComplexNumberIota(op(Operator.downcast(i, HexIotaTypes.DOUBLE).double, Operator.downcast(j, ComplexHexIotaTypes.COMPLEXNUMBER).complex))}
+    fun DCbinaryC(op:(Double, ComplexNumber) -> (ComplexNumber)) = OperatorBinary(IotaMultiPredicate.pair(IotaPredicate.ofType(HexIotaTypes.DOUBLE.get()), IotaPredicate.ofType(ComplexHexIotaTypes.COMPLEXNUMBER)))
+        { i:Iota, j:Iota -> ComplexNumberIota(op(Operator.downcast(i, HexIotaTypes.DOUBLE.get()).double, Operator.downcast(j, ComplexHexIotaTypes.COMPLEXNUMBER).complex))}
 }

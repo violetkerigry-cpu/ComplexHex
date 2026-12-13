@@ -21,12 +21,12 @@ import kotlin.math.sqrt
 object QuaternionArithmetic : Arithmetic {
 
     private val Q_PREDICATE = IotaPredicate.ofType(ComplexHexIotaTypes.QUATERNION)
-    private val D_PREDICATE = IotaPredicate.ofType(HexIotaTypes.DOUBLE)
-    private val V_PREDICATE = IotaPredicate.ofType(HexIotaTypes.VEC3)
+    private val D_PREDICATE = IotaPredicate.ofType(HexIotaTypes.DOUBLE.get())
+    private val V_PREDICATE = IotaPredicate.ofType(HexIotaTypes.VEC3.get())
     val ACCEPTS_Q: IotaMultiPredicate = IotaMultiPredicate.all(Q_PREDICATE)
     private val ACCEPTS_QD: IotaMultiPredicate = IotaMultiPredicate.either(
-        IotaMultiPredicate.pair(IotaPredicate.ofType(ComplexHexIotaTypes.QUATERNION), IotaPredicate.ofType(HexIotaTypes.DOUBLE)),
-        IotaMultiPredicate.pair(IotaPredicate.ofType(HexIotaTypes.DOUBLE), IotaPredicate.ofType(ComplexHexIotaTypes.QUATERNION))
+        IotaMultiPredicate.pair(IotaPredicate.ofType(ComplexHexIotaTypes.QUATERNION), IotaPredicate.ofType(HexIotaTypes.DOUBLE.get())),
+        IotaMultiPredicate.pair(IotaPredicate.ofType(HexIotaTypes.DOUBLE.get()), IotaPredicate.ofType(ComplexHexIotaTypes.QUATERNION))
     )
     private val ACCEPTS_QQorQD: IotaMultiPredicate = IotaMultiPredicate.either(ACCEPTS_Q, ACCEPTS_QD)
     private val ACCEPTS_DV: IotaMultiPredicate = IotaMultiPredicate.pair(D_PREDICATE, V_PREDICATE)
@@ -74,7 +74,7 @@ object QuaternionArithmetic : Arithmetic {
         return QuaternionIota(
             op(
                 Operator.downcast(cn, ComplexHexIotaTypes.QUATERNION).quaternion,
-                Operator.downcast(double, HexIotaTypes.DOUBLE).double
+                Operator.downcast(double, HexIotaTypes.DOUBLE.get()).double
             )
         )
     }
@@ -111,6 +111,6 @@ object QuaternionArithmetic : Arithmetic {
     }
     }
     private fun DVbinaryQ(op: (Double, Vec3) -> Quaternion) = OperatorBinary(ACCEPTS_DV)
-        {i: Iota, j:Iota -> op(Operator.downcast(i, HexIotaTypes.DOUBLE).double, Operator.downcast(j, HexIotaTypes.VEC3).vec3).asIota()}
+        {i: Iota, j:Iota -> op(Operator.downcast(i, HexIotaTypes.DOUBLE.get()).double, Operator.downcast(j, HexIotaTypes.VEC3.get()).vec3).asIota()}
 
 }

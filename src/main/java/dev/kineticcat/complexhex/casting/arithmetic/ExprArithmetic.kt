@@ -22,7 +22,7 @@ import kotlin.math.*
 
 object ExprArithmetic : Arithmetic {
     val E = IotaPredicate.ofType(ComplexHexIotaTypes.EXPR)
-    val D = IotaPredicate.ofType(HexIotaTypes.DOUBLE)
+    val D = IotaPredicate.ofType(HexIotaTypes.DOUBLE.get())
     val ACCEPTS_E = IotaMultiPredicate.all(E)
     val ACCEPTS_E_D = IotaMultiPredicate.either(IotaMultiPredicate.all(E), IotaMultiPredicate.all(D))
     val ACCEPTS_EE = IotaMultiPredicate.pair(E, E)
@@ -111,14 +111,14 @@ object ExprArithmetic : Arithmetic {
         if (i is ExprIota) {
             opA(Operator.downcast(i, ComplexHexIotaTypes.EXPR).expr()).asIota()
         } else {
-            DoubleIota(opB(Operator.downcast(i, HexIotaTypes.DOUBLE).double))
+            DoubleIota(opB(Operator.downcast(i, HexIotaTypes.DOUBLE.get()).double))
         }
     }
     fun BinaryEE_ED(opA: (Expr, Expr) -> (Expr)) = OperatorBinary(ACCEPTS_EE_ED) { i:Iota, j:Iota ->
         if (j is ExprIota) {
             opA(Operator.downcast(i, ComplexHexIotaTypes.EXPR).expr(), Operator.downcast(j, ComplexHexIotaTypes.EXPR).expr()).asIota()
         } else {
-            opA(Operator.downcast(i, ComplexHexIotaTypes.EXPR).expr(), Value(Operator.downcast(j, HexIotaTypes.DOUBLE).double)).asIota()
+            opA(Operator.downcast(i, ComplexHexIotaTypes.EXPR).expr(), Value(Operator.downcast(j, HexIotaTypes.DOUBLE.get()).double)).asIota()
         }
     }
     fun TernaryEEE(op: (Expr, Expr, Expr) -> Expr) = OperatorTerenary(ACCEPTS_EEE) {i:Iota, j:Iota, k:Iota ->

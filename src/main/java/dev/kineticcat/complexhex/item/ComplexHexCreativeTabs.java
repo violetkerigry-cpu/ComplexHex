@@ -38,7 +38,7 @@ public class ComplexHexCreativeTabs {
 
 
     public static final CreativeModeTab COMPLEXHEX = tab("complexhex", CreativeModeTab.builder(CreativeModeTab.Row.BOTTOM, 7)
-            .icon(() -> new ItemStack(HexItems.ABACUS)));
+            .icon(() -> new ItemStack(HexItems.ABACUS.get())));
 
 
     private static CreativeModeTab tab(String name, CreativeModeTab.Builder bob) {

@@ -173,9 +173,9 @@ public class ComplexhexPatternRegistry {
     private static HexPattern make(String signature, HexDir dir, String name, Action act ) {
         PATTERNS.put(
                 ResourceLocation.fromNamespaceAndPath(Complexhex.MOD_ID, name),
-                new ActionRegistryEntry(HexPattern.fromAngles(signature, dir), act)
+                new ActionRegistryEntry(HexPattern.fromAngleString(signature, dir), act)
         );
-        return HexPattern.fromAngles(signature, dir);
+        return HexPattern.fromAngleString(signature, dir);
     }
     private static HexPattern make(HexPattern pattern, String name) {
         PATTERNS.put(

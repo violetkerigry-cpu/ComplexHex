@@ -1,6 +1,8 @@
 package dev.kineticcat.complexhex.api.casting.iota;
 
+import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
 import at.petrak.hexcasting.api.casting.iota.Iota;
+import org.jetbrains.annotations.Nullable;
 import at.petrak.hexcasting.api.casting.iota.IotaType;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -23,7 +25,7 @@ public class LongIota extends Iota {
     public Long getLong() { return payload; }
 
     @Override
-    public boolean isTruthy() {
+    public boolean isTruthy(@Nullable CastingEnvironment env) {
         return getLong() != 0L;
     }
 

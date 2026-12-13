@@ -9,6 +9,7 @@ import at.petrak.hexcasting.api.casting.iota.ListIota;
 import at.petrak.hexcasting.api.misc.MediaConstants;
 import at.petrak.hexcasting.api.pigment.FrozenPigment;
 import at.petrak.hexcasting.api.utils.MediaHelper;
+import at.petrak.hexcasting.api.utils.TreeList;
 import at.petrak.hexcasting.common.items.magic.ItemCreativeUnlocker;
 import at.petrak.hexcasting.common.lib.HexItems;
 import at.petrak.hexcasting.xplat.IXplatAbstractions;
@@ -283,13 +284,13 @@ public class HexboxBlockEntity extends HexBlockEntity implements WorldlyContaine
         // В 1.21 сигнатура copy изменилась. Проверь точное количество аргументов в твоей версии Hex Casting.
         // Обычно добавился boolean параметр перед opsConsumed или userData.
         vm.setImage(vm.getImage().copy(
-                iota != null ? List.of(iota) : List.of(),
+                iota != null ? TreeList.from(List.of(iota)) : TreeList.empty(),
                 vm.getImage().getParenCount(),
                 vm.getImage().getParenthesized(),
                 vm.getImage().getEscapeNext(),
                 false, // <--- Новый параметр (предположительно isEscaping или аналогичный)
                 vm.getImage().getOpsConsumed(),
-                vm.getImage().getUserData()
+                vm.getImage().getComponents()
         ));
 
         vm.queueExecuteAndWrapIotas(instrs, box.fake.serverLevel());
@@ -297,11 +298,11 @@ public class HexboxBlockEntity extends HexBlockEntity implements WorldlyContaine
 
     public void applyScryingLensOverlay(List<Pair<ItemStack, Component>> lines, Level level) {
         if (media < 0) {
-            lines.add(new Pair<>(new ItemStack(HexItems.AMETHYST_DUST), ItemCreativeUnlocker.infiniteMedia(level)));
+            lines.add(new Pair<>(new ItemStack(HexItems.AMETHYST_DUST.get()), ItemCreativeUnlocker.infiniteMedia(level)));
         } else {
             float dust = (float) media / MediaConstants.DUST_UNIT;
             Component comp = Component.translatable("hexcasting.tooltip.media", DUST_AMOUNT.format(dust));
-            lines.add(new Pair<>(new ItemStack(HexItems.AMETHYST_DUST), comp));
+            lines.add(new Pair<>(new ItemStack(HexItems.AMETHYST_DUST.get()), comp));
         }
 
         if (hexTag != null && !hexTag.isEmpty()) {
@@ -374,7 +375,7 @@ public class HexboxBlockEntity extends HexBlockEntity implements WorldlyContaine
     @Override
     public boolean canPlaceItem(int index, ItemStack stack) {
         if (remainingMediaCapacity() == 0) return false;
-        if (stack.is(HexItems.CREATIVE_UNLOCKER)) return true;
+        if (stack.is(HexItems.CREATIVE_UNLOCKER.get())) return true;
         var mediamount = extractMediaFromInsertedItem(stack, true);
         return mediamount > 0;
     }

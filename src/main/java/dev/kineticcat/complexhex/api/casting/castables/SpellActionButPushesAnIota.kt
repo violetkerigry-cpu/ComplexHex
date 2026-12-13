@@ -10,6 +10,7 @@ import at.petrak.hexcasting.api.casting.eval.vm.CastingImage
 import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation
 import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.mishaps.MishapNotEnoughArgs
+import at.petrak.hexcasting.api.utils.TreeList
 import at.petrak.hexcasting.common.lib.hex.HexEvalSounds
 import net.minecraft.nbt.CompoundTag
 
@@ -25,8 +26,8 @@ interface SpellActionButPushesAnIota : Action {
         env: CastingEnvironment
     ): Result
 
-    fun executeWithUserdata(
-        args: List<Iota>, env: CastingEnvironment, userData: CompoundTag
+    fun executeWithImage(
+        args: List<Iota>, env: CastingEnvironment, image: CastingImage
     ): Result {
         return this.execute(args, env)
     }
@@ -40,8 +41,7 @@ interface SpellActionButPushesAnIota : Action {
         for (_i in 0 until this.argc) stack.removeLast()
 
         // execute!
-        val userDataMut = image.userData.copy()
-        val result = this.executeWithUserdata(args, env, userDataMut)
+        val result = this.executeWithImage(args, env, image)
         stack.addAll(result.iotas)
 
         val sideEffects = mutableListOf<OperatorSideEffect>()
@@ -60,10 +60,10 @@ interface SpellActionButPushesAnIota : Action {
         for (spray in result.particles)
             sideEffects.add(OperatorSideEffect.Particles(spray))
 
-        val image2 = image.copy(stack = stack, opsConsumed = image.opsConsumed + result.opCount, userData = userDataMut)
+        val image2 = image.copy(stack = TreeList.from(stack), opsConsumed = image.opsConsumed + result.opCount)
 
         val sound = if (this.hasCastingSound(env)) HexEvalSounds.SPELL else HexEvalSounds.MUTE
-        return OperationResult(image2, sideEffects, continuation, sound)
+        return OperationResult(image2, sideEffects, continuation, sound.get())
     }
 
     data class Result(val effect: RenderedSpell, val cost: Long, val particles: List<ParticleSpray>, val iotas: List<Iota>, val opCount: Long = 1)

@@ -1,12 +1,14 @@
 package dev.kineticcat.complexhex.api.casting.iota;
 
 import at.petrak.hexcasting.api.casting.eval.CastResult;
+import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
 import at.petrak.hexcasting.api.casting.eval.ResolvedPatternType;
 import at.petrak.hexcasting.api.casting.eval.vm.CastingImage;
 import at.petrak.hexcasting.api.casting.eval.vm.CastingVM;
 import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.IotaType;
+import at.petrak.hexcasting.api.utils.TreeList;
 import at.petrak.hexcasting.common.lib.hex.HexEvalSounds;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -17,6 +19,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +38,7 @@ public class BubbleIota extends Iota {
     }
 
     @Override
-    public boolean isTruthy() {
+    public boolean isTruthy(@Nullable CastingEnvironment env) {
         return true;
     }
 
@@ -71,8 +74,7 @@ public class BubbleIota extends Iota {
     @Override
     public @NotNull CastResult execute(CastingVM vm, ServerLevel world, SpellContinuation continuation) {
         Iota push = this.getContainedIota();
-        List<Iota> stack = new ArrayList<>(vm.getImage().getStack());
-        stack.add(push);
+        TreeList<Iota> stack = vm.getImage().getStack().appended(push);
 
         CastingImage image2 = vm.getImage().copy(
                 stack,
@@ -81,7 +83,7 @@ public class BubbleIota extends Iota {
                 vm.getImage().getEscapeNext(),
                 vm.getImage().getSimulateNext(),
                 vm.getImage().getOpsConsumed() + 1,
-                vm.getImage().getUserData()
+                vm.getImage().getComponents()
         );
 
         return new CastResult(
@@ -90,7 +92,7 @@ public class BubbleIota extends Iota {
                 image2,
                 List.of(),
                 ResolvedPatternType.EVALUATED,
-                HexEvalSounds.MUTE
+                HexEvalSounds.MUTE.get()
         );
     }
 

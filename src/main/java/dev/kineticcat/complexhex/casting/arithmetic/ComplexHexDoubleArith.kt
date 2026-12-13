@@ -40,6 +40,6 @@ object ComplexHexDoubleArith : Arithmetic {
         }
     }
 
-    fun make1(op: DoubleUnaryOperator) = OperatorUnary(IotaMultiPredicate.all(IotaPredicate.ofType(HexIotaTypes.DOUBLE)))
-    { i: Iota -> DoubleIota(op.applyAsDouble(Operator.downcast(i, HexIotaTypes.DOUBLE).double)) }
+    fun make1(op: DoubleUnaryOperator) = OperatorUnary(IotaMultiPredicate.all(IotaPredicate.ofType(HexIotaTypes.DOUBLE.get())))
+    { i: Iota -> DoubleIota(op.applyAsDouble(Operator.downcast(i, HexIotaTypes.DOUBLE.get()).double)) }
 }
